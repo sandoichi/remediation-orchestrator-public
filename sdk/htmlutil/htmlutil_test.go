@@ -26,6 +26,19 @@ import (
 	"github.com/dsx-ai-factory/remediation-orchestrator/sdk/tenantstore"
 )
 
+func TestFormatArray(t *testing.T) {
+	const badge = `<span class="inline-flex items-center px-1.5 py-0.5 nv-badge nv-badge--color-gray">`
+	want := badge + "plain</span> " + badge + "&lt;node&gt;</span> " + badge + "A&amp;B</span>"
+	if got := string(FormatArray([]string{"plain", "<node>", "A&B"})); got != want {
+		t.Errorf("FormatArray returned %q, want %q", got, want)
+	}
+	for _, items := range [][]string{nil, {}} {
+		if got := FormatArray(items); got != "" {
+			t.Errorf("FormatArray(%#v) = %q, want empty output", items, got)
+		}
+	}
+}
+
 func TestWriteStatusPage(t *testing.T) {
 	tests := []struct {
 		status      int

@@ -615,7 +615,7 @@ func FormatSlurmState(states []string) template.HTML {
 func FormatArray(items []string) template.HTML {
 	var spans []string
 	for _, item := range items {
-		spans = append(spans, fmt.Sprintf(`<span class="inline-flex items-center px-1.5 py-0.5 nv-badge nv-badge--color-gray">%s</span>`, item))
+		spans = append(spans, fmt.Sprintf(`<span class="inline-flex items-center px-1.5 py-0.5 nv-badge nv-badge--color-gray">%s</span>`, template.HTMLEscapeString(item)))
 	}
 	return template.HTML(strings.Join(spans, " "))
 }
